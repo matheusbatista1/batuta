@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Color tokens, light theme. Same keys as Dark.xaml. -->
+    <SolidColorBrush x:Key="Bg" Color="#F3F2EE"/>
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SurfaceRaised" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Control" Color="#E9E8E3"/>
+    <SolidColorBrush x:Key="Selected" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Hover" Color="#0D000000"/>
+    <SolidColorBrush x:Key="Pressed" Color="#1A000000"/>
+    <SolidColorBrush x:Key="Hairline" Color="#14000000"/>
+    <SolidColorBrush x:Key="HairlineStrong" Color="#2E000000"/>
+    <SolidColorBrush x:Key="Text" Color="#18181B"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#5B5B66"/>
+    <SolidColorBrush x:Key="TextFaint" Color="#8B8B96"/>
+    <SolidColorBrush x:Key="Accent" Color="#F0B02E"/>
+    <SolidColorBrush x:Key="AccentDeep" Color="#B97A10"/>
+    <SolidColorBrush x:Key="AccentText" Color="#8F5F00"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#47F0B02E"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#1A1202"/>
+    <SolidColorBrush x:Key="Danger" Color="#C62F3A"/>
+    <SolidColorBrush x:Key="DangerSoft" Color="#1FC62F3A"/>
+    <SolidColorBrush x:Key="Scrim" Color="#66000000"/>
+    <SolidColorBrush x:Key="Veil" Color="#B3FFFFFF"/>
+    <SolidColorBrush x:Key="KeyWhite" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="KeyBlack" Color="#232327"/>
+    <SolidColorBrush x:Key="KeyEdge" Color="#C9C8C2"/>
+    <SolidColorBrush x:Key="OnKeyWhite" Color="#71717A"/>
+</ResourceDictionary>

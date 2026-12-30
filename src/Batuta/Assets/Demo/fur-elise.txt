@@ -1,0 +1,29 @@
+# Batuta song
+# title: Für Elise (início)
+# artist: Beethoven
+# genre: Clássica
+# source: Domínio público
+
+# level: 1
+# bpm: 126
+f D
+f D f a d s
+p| t u p
+a| u O a
+s| u f D
+f D f a d s
+p| t u p
+{bpm 104} a| u s a
+{bpm 84} p
+
+# level: 2
+# bpm: 126
+f D
+f D f a d s
+[p6] 0 e t u p
+[a3] 0 W u O a
+[s6] 0 e u f D
+f D f a d s
+[p6] 0 e t u p
+{bpm 104} [a3] 0 W u s a
+{bpm 84} [p6] 0 e

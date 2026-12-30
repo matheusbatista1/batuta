@@ -1,0 +1,23 @@
+# Batuta song
+# title: Ode à Alegria
+# artist: Beethoven
+# genre: Clássica
+# source: Domínio público
+
+# level: 1
+# bpm: 120
+u|u|i|o|o|i|u|y|t|t|y|u|u| y y||
+u|u|i|o|o|i|u|y|t|t|y|u|y| t t||
+y|y|u|t|y|u i u|t|y|u i u|y|t|y|w||
+u|u|i|o|o|i|u|y|t|t|y|u|y| t t
+
+# level: 2
+# bpm: 120
+[8u]|u|i|o|[wo]|i|u|y|
+[8t]|t|y|u|[wu]| y y||
+[8u]|u|i|o|[wo]|i|u|y|
+[8t]|t|y|u|[wy]| t [8t]||
+[wy]|y|u|t|[wy]|u i u|t|
+[wy]|u i u|y|[8t]|y|[5w]||
+[8u]|u|i|o|[wo]|i|u|y|
+[8t]|t|y|u|[wy]| t [8t]

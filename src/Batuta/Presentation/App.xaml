@@ -1,0 +1,14 @@
+<Application x:Class="Batuta.Presentation.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- The first dictionary holds the color tokens; Ui.ApplyTheme swaps it at run time. -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Batuta;component/Presentation/Themes/Dark.xaml"/>
+                <ResourceDictionary Source="/Batuta;component/Presentation/Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

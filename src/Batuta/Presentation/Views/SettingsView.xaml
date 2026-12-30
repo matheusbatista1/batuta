@@ -1,0 +1,225 @@
+<UserControl x:Class="Batuta.Presentation.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Batuta.Presentation.Controls">
+    <UserControl.Resources>
+        <Style x:Key="Group" TargetType="Border" BasedOn="{StaticResource Panel}">
+            <Setter Property="Margin" Value="0,0,0,22"/>
+        </Style>
+        <Style x:Key="RowCaption" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="8,0,14,0" Height="40">
+            <Button x:Name="BackButton" Style="{StaticResource Ghost}" HorizontalAlignment="Left" Padding="8,0,12,0" Click="OnBack">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" FontSize="12" Text="&#xE72B;" Margin="0,1,8,0"/>
+                    <TextBlock Text="Músicas"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Style="{StaticResource Title}" Text="Ajustes" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+
+        <ScrollViewer x:Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="18,10,18,24">
+
+                <TextBlock Style="{StaticResource Section}" Text="Tocar"/>
+                <Border Style="{StaticResource Group}">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Label}" Text="Atalho para tocar e pausar"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Funciona com o jogo na frente, sem precisar voltar para o Batuta. Clique no botão e aperte a tecla nova."/>
+                            </StackPanel>
+                            <Button x:Name="PlayKeyButton" Grid.Column="1" MinWidth="92" VerticalAlignment="Top" Click="OnCaptureKey"
+                                    LostKeyboardFocus="OnCaptureLostFocus"/>
+                        </Grid>
+                        <Border Style="{StaticResource Divider}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Label}" Text="Atalho para parar"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Para a música na hora e volta ao ponto de início. Use teclas que o piano não usa, como F1 a F12."/>
+                            </StackPanel>
+                            <Button x:Name="StopKeyButton" Grid.Column="1" MinWidth="92" VerticalAlignment="Top" Click="OnCaptureKey"
+                                    LostKeyboardFocus="OnCaptureLostFocus"/>
+                        </Grid>
+                        <Border Style="{StaticResource Divider}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Label}" Text="Contagem antes de começar (segundos)"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="O tempo entre você mandar tocar e a primeira nota. Dá tempo de soltar o mouse e se preparar."/>
+                            </StackPanel>
+                            <controls:NumberBox x:Name="LeadInBox" Grid.Column="1" Minimum="0" Maximum="5" Step="0.1" Decimals="1"
+                                                Fallback="0.8" BoxWidth="52" VerticalAlignment="Top" ValueChanged="OnLeadInChanged"/>
+                        </Grid>
+                        <Border Style="{StaticResource Divider}"/>
+                        <CheckBox x:Name="AutoResumeSwitch" Style="{StaticResource Switch}" Click="OnAutoResume">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="Continuar sozinho ao voltar para o jogo"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Se você clicar fora do jogo, a música pausa para não digitar em outro lugar. Ligado: ela continua de onde parou assim que você voltar. Desligado: fica pausada até você apertar o atalho."/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Jogo"/>
+                <Border Style="{StaticResource Group}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="Como enviar as notas"/>
+                        <Border Style="{StaticResource SegmentGroup}" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="SendForeground" GroupName="SettingsSend" Style="{StaticResource Segment}"
+                                             Content="Com o jogo na frente" Checked="OnSendModeChecked"/>
+                                <RadioButton x:Name="SendBackground" GroupName="SettingsSend" Style="{StaticResource Segment}"
+                                             Content="Em segundo plano (experimental)" Checked="OnSendModeChecked"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Style="{StaticResource RowCaption}" Margin="0,8,0,0"
+                                   Text="Com o jogo na frente: o Batuta aperta as teclas como se fosse você, e só enquanto a janela do jogo está em foco. É o modo que funciona na maioria dos jogos."/>
+                        <TextBlock Style="{StaticResource RowCaption}" Margin="0,6,0,0"
+                                   Text="Em segundo plano: as notas vão direto para a janela escolhida, e você pode usar outras janelas enquanto toca. Nem todo jogo aceita teclas assim. Teste no seu: se nada tocar, volte para a primeira opção."/>
+                        <Border Style="{StaticResource Divider}"/>
+                        <CheckBox x:Name="AppTransposesSwitch" Style="{StaticResource Switch}" Click="OnAppTransposes">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="O Batuta cuida da transposição"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Ligado: quando a partitura pede transposição, as notas já saem no tom certo e o piano do jogo fica em 0. Desligado: as notas saem como estão escritas e você ajusta a transposição no jogo."/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Aparência"/>
+                <Border Style="{StaticResource Group}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="Tema"/>
+                        <Border Style="{StaticResource SegmentGroup}" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ThemeDark" GroupName="SettingsTheme" Style="{StaticResource Segment}" Content="Escuro" Checked="OnThemeChecked"/>
+                                <RadioButton x:Name="ThemeLight" GroupName="SettingsTheme" Style="{StaticResource Segment}" Content="Claro" Checked="OnThemeChecked"/>
+                                <RadioButton x:Name="ThemeSystem" GroupName="SettingsTheme" Style="{StaticResource Segment}" Content="Igual ao Windows" Checked="OnThemeChecked"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Style="{StaticResource RowCaption}" Margin="0,8,0,0" Text="As cores do aplicativo. O escuro costuma cansar menos durante o jogo."/>
+                        <Border Style="{StaticResource Divider}"/>
+                        <CheckBox x:Name="TopmostSwitch" Style="{StaticResource Switch}" Click="OnTopmost">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="Ficar por cima das outras janelas"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Mantém o Batuta visível com o jogo aberto. O alfinete no topo da janela faz a mesma coisa."/>
+                            </StackPanel>
+                        </CheckBox>
+                        <Border Style="{StaticResource Divider}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Label}" Text="Opacidade do modo compacto (%)"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Abaixo de 100, a barra compacta fica translúcida e dá para ver o jogo por trás dela."/>
+                            </StackPanel>
+                            <controls:NumberBox x:Name="OpacityBox" Grid.Column="1" Minimum="35" Maximum="100" Step="5" Fallback="100"
+                                                BoxWidth="52" VerticalAlignment="Top" ValueChanged="OnOpacityChanged"/>
+                        </Grid>
+                        <Border Style="{StaticResource Divider}"/>
+                        <CheckBox x:Name="MiniVisualizerSwitch" Style="{StaticResource Switch}" Click="OnMiniVisualizer">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="Mostrar a partitura no modo compacto"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Ligado: a barra compacta mostra a partitura ou as notas caindo. Desligado: fica só o essencial e ocupa menos espaço."/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Suas músicas"/>
+                <Border Style="{StaticResource Group}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Label}" Text="Pasta das músicas"/>
+                        <TextBlock x:Name="FolderText" Style="{StaticResource RowCaption}" FontFamily="{StaticResource FontMono}"/>
+                        <TextBlock Style="{StaticResource RowCaption}" Margin="0,6,0,10"
+                                   Text="Cada música é um arquivo de texto. Para fazer backup ou levar para outro computador, copie esta pasta."/>
+                        <WrapPanel>
+                            <Button x:Name="OpenFolderButton" Margin="0,0,8,8" Click="OnOpenFolder">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" FontSize="13" Text="&#xE838;" Margin="0,1,8,0"/>
+                                    <TextBlock Text="Abrir a pasta"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="ImportButton" Margin="0,0,8,8" Click="OnImport">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" FontSize="13" Text="&#xE8B5;" Margin="0,1,8,0"/>
+                                    <TextBlock Text="Importar partituras"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource RowCaption}" Margin="0,0,0,0"
+                                   Text="Importar aceita músicas exportadas pelo Batuta, as partituras do PianoMacro (a primeira versão) e arquivos .txt com a partitura copiada de um site."/>
+                        <Border Style="{StaticResource Divider}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Style="{StaticResource Label}" Text="Músicas de exemplo"/>
+                                <TextBlock Style="{StaticResource RowCaption}"
+                                           Text="Traz de volta as músicas que vêm com o Batuta, caso você tenha apagado alguma."/>
+                            </StackPanel>
+                            <Button x:Name="DemosButton" Grid.Column="1" VerticalAlignment="Top" Content="Restaurar" Click="OnRestoreDemos"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Sobre"/>
+                <Border Style="{StaticResource Group}" Margin="0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <controls:Logo Width="40" Height="40"/>
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="AboutName" Style="{StaticResource Title}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <TextBlock x:Name="AboutAuthor" Style="{StaticResource Muted}" FontSize="{StaticResource FontLabel}"/>
+                                    <Button x:Name="AuthorLink" Style="{StaticResource Link}" FontSize="{StaticResource FontLabel}" Click="OnAuthor"
+                                            ToolTip="Abrir o GitHub de quem fez o Batuta"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <WrapPanel Margin="0,14,0,0">
+                            <Button x:Name="RepositoryButton" Margin="0,0,8,8" Content="Código no GitHub" Click="OnRepository"/>
+                            <Button x:Name="ReleasesButton" Margin="0,0,8,8" Content="Baixar a versão mais nova" Click="OnReleases"/>
+                            <Button x:Name="IssuesButton" Margin="0,0,8,8" Content="Avisar de um problema" Click="OnIssues"/>
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource RowCaption}"
+                                   Text="O Batuta é gratuito e de código aberto (licença MIT). Não é afiliado ao Roblox nem ao Virtual Piano. Alguns jogos e servidores não permitem tocar com ajuda de programas: respeite as regras de cada um. As partituras são de quem as transcreveu: dê o crédito no campo “Fonte”."/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

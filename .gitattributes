@@ -1,0 +1,6 @@
+# Text is checked out with LF on every machine, so the example songs built into the app are the
+# same bytes wherever it is built. Batch files are the exception: cmd.exe wants CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ico binary
+*.png binary

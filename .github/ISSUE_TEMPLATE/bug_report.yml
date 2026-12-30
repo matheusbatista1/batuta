@@ -1,0 +1,50 @@
+# Template from matheusbatista1/ai-context (2026-09). Adapt freely. Never @import ai-context from a project.
+name: 🐞 Bug report
+description: Report something that isn't working as expected (pode escrever em português)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the song '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Playing into the game (notes missing, wrong notes, timing)
+        - Reading a sheet (pauses, chords, tempo changes)
+        - Songs (creating, editing, importing, exporting)
+        - Window, compact bar, shortcuts
+        - Docs / build
+        - Other
+    validations:
+      required: false
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Where you were playing, and whether Batuta was in background mode.
+      placeholder: "Roblox, <name of the piano game>, background mode off"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Batuta version (shown at the bottom of Ajustes) and Windows version. If the app crashed, paste the contents of %AppData%\Batuta\crash.log.
+    validations:
+      required: false

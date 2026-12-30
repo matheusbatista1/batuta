@@ -1,0 +1,25 @@
+# Build output
+artifacts/
+
+# What Visual Studio adds when the projects are opened in it
+.vs/
+*.user
+bin/
+obj/
+
+# Claude Code: per-machine files, never shared
+.claude/settings.local.json
+.claude/.credentials.json
+
+# Scratch files for commit messages and PR bodies
+.commitmsg.txt
+.prbody.txt
+
+# Environment files have no place in this repo
+.env
+.env.*
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,45 @@
+# Template from matheusbatista1/ai-context (2026-09). Adapt freely. Never @import ai-context from a project.
+# PR titles become the squash commit on main, so they must be Conventional Commits.
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  pull-requests: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Conventional Commits format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint PR title
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            chore
+            docs
+            test
+            perf
+            style
+            build
+            ci
+            revert
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: |
+            The PR subject must start with a lowercase letter (Conventional Commits style).
+            Examples: "feat(auth): add magic link login", "fix: prevent null reference on items"
+          headerPattern: '^(\w+)(?:\(([\w$.\-*/ ]*)\))?!?: (.+)$'
+          headerPatternCorrespondence: type, scope, subject

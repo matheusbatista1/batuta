@@ -1,0 +1,20 @@
+# Template from matheusbatista1/ai-context (2026-09). Adapt freely. Never @import ai-context from a project.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,manifest,yml,json,md,mjs}]
+indent_size = 2
+
+[*.cmd]
+end_of_line = crlf
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

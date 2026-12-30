@@ -1,0 +1,10 @@
+# Template from matheusbatista1/ai-context (2026-09). Adapt freely. Never @import ai-context from a project.
+# The app has no package dependencies; only the workflows have versions to keep current.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"

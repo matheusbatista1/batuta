@@ -1,0 +1,46 @@
+# A version tag (v1.2.3) builds Batuta.exe from that commit and publishes it as a release.
+# The release notes are that version's section of CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Tests
+        shell: cmd
+        run: call test.cmd
+
+      - name: Build
+        shell: cmd
+        run: call build.cmd
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $exe = 'artifacts\bin\Batuta.exe'
+
+          $built = (Get-Item $exe).VersionInfo.FileVersion
+          if ($built -ne "$version.0") { throw "The tag says $version but Batuta.exe says $built. Update AppInfo.Version first." }
+
+          $heading = '(?ms)^## \[' + [regex]::Escape($version) + '\][^\n]*\n(.*?)(?=^## \[|\z)'
+          $section = [regex]::Match((Get-Content CHANGELOG.md -Raw), $heading).Groups[1].Value.Trim()
+          if (-not $section) { throw "CHANGELOG.md has no section for $version." }
+
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          @($section, '', '---', '', "SHA-256 of Batuta.exe: $hash") | Set-Content notes.md -Encoding utf8
+
+          gh release create $env:GITHUB_REF_NAME $exe --title "Batuta $version" --notes-file notes.md --verify-tag
+          if ($LASTEXITCODE -ne 0) { throw 'gh release create failed.' }

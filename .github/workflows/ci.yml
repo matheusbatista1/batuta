@@ -1,0 +1,31 @@
+# Template from matheusbatista1/ai-context (2026-09). Adapt freely. Never @import ai-context from a project.
+# Quality gates on every PR and on pushes to main: the unit tests, then the app itself.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality gates
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Both scripts use the MSBuild that ships inside Windows, so there is nothing to set up.
+      - name: Tests
+        shell: cmd
+        run: call test.cmd
+
+      - name: Build
+        shell: cmd
+        run: call build.cmd

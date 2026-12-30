@@ -19,7 +19,7 @@ jobs:
     name: Quality gates
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Both scripts use the MSBuild that ships inside Windows, so there is nothing to set up.
       - name: Tests

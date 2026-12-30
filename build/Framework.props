@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets the MSBuild that ships inside Windows build the projects on a machine that has only the
+     .NET Framework runtime: with no targeting pack installed, the runtime's own assemblies stand
+     in for the reference assemblies. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\$(TargetFrameworkVersion)\mscorlib.dll')">
+    <_TargetFrameworkDirectories>$(MSBuildToolsPath)\;$(MSBuildToolsPath)\WPF\</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>$(MSBuildToolsPath)\;$(MSBuildToolsPath)\WPF\</_FullFrameworkReferenceAssemblyPaths>
+  </PropertyGroup>
+</Project>

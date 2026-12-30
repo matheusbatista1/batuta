@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compiles the Domain and Application sources on their own, with no reference to WPF or to the
+     rest of the app. A dependency pointing outward from those layers breaks this build. -->
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6B1F6C56-0C7B-4E0B-9A53-0E3B3F8C2A11}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Batuta.Tests</RootNamespace>
+    <AssemblyName>Batuta.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>5</LangVersion>
+    <CodePage>65001</CodePage>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutputPath>..\..\artifacts\tests\</OutputPath>
+    <IntermediateOutputPath>..\..\artifacts\obj\Batuta.Tests\</IntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="..\..\build\Framework.props" />
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Batuta\Domain\**\*.cs"><Link>Sources\Domain\%(RecursiveDir)%(Filename)%(Extension)</Link></Compile>
+    <Compile Include="..\..\src\Batuta\Application\**\*.cs"><Link>Sources\Application\%(RecursiveDir)%(Filename)%(Extension)</Link></Compile>
+    <Compile Include="**\*.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
